@@ -1,0 +1,32 @@
+{
+  "name": "sakshi-jewelry",
+  "version": "1.0.0",
+  "description": "Sakshi Jewelry - secure, mobile-first online jewelry store",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "build-preview": "node scripts/build-preview.js",
+    "test": "node --test tests/security.test.js tests/payments.test.js tests/hardening.test.js tests/otp.test.js tests/production.test.js",
+    "audit": "npm audit --omit=dev",
+    "preflight": "node scripts/preflight.js",
+    "check-payments": "node scripts/check-payments.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "verify-audit": "node scripts/verify-audit.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "sharp": "0.35.6",
+    "zod": "^4.6.7"
+  }
+}

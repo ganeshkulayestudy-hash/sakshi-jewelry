@@ -1,0 +1,9 @@
+{
+  "name": "Sakshi Jewelry",
+  "short_name": "Sakshi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#0f3d2e",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,33 @@
+SAKSHI JEWELRY - HOSTINGER (Web Apps / Node.js) SETUP
+=====================================================
+A. Create the app
+   hPanel > Websites > Add website > Node.js Web App > Upload your website files > choose sakshi-jewelry.zip
+   Node.js version : 22.x or 24.x  (22.13 or newer is REQUIRED)
+   Framework       : Other / Express
+   Build command   : npm install
+   Start command   : npm start        (entry file: server/index.js)
+
+B. Environment variables  (hPanel > your app > Environment variables). Type the values yourself; never share them in chat.
+   NODE_ENV=production
+   HOST=0.0.0.0
+   TRUST_PROXY=1                 (use 2 if every visitor appears with the same IP)
+   SITE_URL=https://YOUR-DOMAIN  (exactly the address customers use, https, no trailing slash)
+   APP_SECRET=<48+ random characters>
+   BACKUP_PASSPHRASE=<another long passphrase>     (keep both copies OFFLINE)
+   RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET / RAZORPAY_WEBHOOK_SECRET
+   SMS_PROVIDER=twilio  TWILIO_ACCOUNT_SID  TWILIO_AUTH_TOKEN  TWILIO_FROM   (or your Indian SMS provider)
+   SECURITY_CONTACT=mailto:you@your-domain
+   ADMIN_ALLOWED_IPS=<your fixed IP>   (optional, recommended)
+   DB_PATH=<folder that survives redeploys>/jewelry.db   (ask Hostinger support / check file manager; see note below)
+   Generate a secret on any computer with Node:  node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+
+C. Connect your domain (HTTPS certificate is provided by Hostinger), redeploy, then open https://YOUR-DOMAIN/healthz  (must show: ok)
+
+D. First admin (needs a terminal/SSH on the plan):  npm run preflight   then   npm run create-admin -- you@domain.in "Your Name"
+   Sign in at https://YOUR-DOMAIN/admin  and add your products.
+
+E. Razorpay dashboard > Webhooks: https://YOUR-DOMAIN/api/payments/webhook
+   Events: payment.captured, payment.authorized, payment.failed, refund.processed (same secret as B).
+
+NOTE: the database is a single file. Make sure DB_PATH is outside the folder that a redeploy replaces, or take a backup (npm run backup) BEFORE every redeploy.
+If the app refuses to start, the log lists each BLOCKER line - fix those variables and redeploy.

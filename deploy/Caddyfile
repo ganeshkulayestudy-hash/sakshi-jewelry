@@ -1,0 +1,14 @@
+# Caddy gets and renews the HTTPS certificate by itself. Replace the domain, then: caddy run --config deploy/Caddyfile
+shop.example.in {
+	encode zstd gzip
+	request_body { max_size 12MB }
+	header {
+		-Server
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+	log { output file /var/log/caddy/sakshi.log { roll_size 20mb roll_keep 14 } }
+}
+www.shop.example.in { redir https://shop.example.in{uri} permanent }

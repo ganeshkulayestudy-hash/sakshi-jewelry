@@ -1,0 +1,9 @@
+SAKSHI JEWELRY - UPLOAD AND GO LIVE (Ubuntu VPS)
+1. Upload sakshi-jewelry.zip to the server (scp / SFTP) and unzip into /opt/sakshi-jewelry
+2. cd /opt/sakshi-jewelry && npm ci --omit=dev --ignore-scripts && npm rebuild sharp
+3. cp .env.example .env && nano .env   (fill as in docs/GO-LIVE.md) && chmod 600 .env
+4. npm run preflight                    (must say READY)
+5. npm run create-admin -- you@domain.in "Your Name"   (save password + 2FA key)
+6. Install Caddy, copy deploy/Caddyfile to /etc/caddy/Caddyfile (put your domain), restart caddy
+7. Copy deploy/sakshi-jewelry.service to /etc/systemd/system/, then: systemctl enable --now sakshi-jewelry
+Full guide: docs/GO-LIVE.md

@@ -1,0 +1,23 @@
+# Linux (systemd): copy to /etc/systemd/system/, then: systemctl enable --now sakshi-jewelry
+[Unit]
+Description=Sakshi Jewelry
+After=network.target
+
+[Service]
+User=sakshi
+WorkingDirectory=/opt/sakshi-jewelry
+EnvironmentFile=/opt/sakshi-jewelry/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sakshi
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target
